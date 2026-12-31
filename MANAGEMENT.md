@@ -10,7 +10,7 @@ Enemies, mechanics and map are in [GAME_DESIGN.md](GAME_DESIGN.md).
 
 ## 1. The game in one minute
 
-The player is Lemon Hero in a forest taken over by packaged-food monsters. They scan a monster, see what is inside it, hit the weak point that the scan reveals, and defeat the boss, Devil Biscuit.
+The player is Lemon Hero in a forest taken over by packaged-food monsters. They fight monsters with combos, finish dizzy ones with a scan that shows what is inside them, and defeat the boss, Devil Biscuit.
 
 **Link to [FactsScan](https://play.google.com/store/apps/details?id=com.dws.factsscan):** the app gives packaged food a health score out of 100 and a grade from A (healthiest) to E (least healthy), and suggests healthier alternatives. The game uses the same ideas:
 
@@ -18,7 +18,7 @@ The player is Lemon Hero in a forest taken over by packaged-food monsters. They 
 |---|---|
 | Scan a product | Scan a monster with the hand band |
 | Health score and grade | Monster card shows score and grade |
-| Ingredient insights | Card shows the ingredient that is its weak point |
+| Ingredient insights | Card shows the monster's bad ingredient |
 | Healthier alternative | Victory screen shows a better snack for each monster |
 
 Monster values are made up for the game. Do not use real brand names.
@@ -29,7 +29,7 @@ The full proposal is a lot for one day. Finish each level before starting the ne
 
 | Level | What is in it |
 |---|---|
-| **P0 (must)** | Move, jump, dodge · Citrus Blade · scanner + info card · Chip Chomper · Mushroom Grove and one seed · Devil Biscuit with weak point · health bars · win and lose screens · APK runs on a phone |
+| **P0 (must)** | Move, jump, dodge · Citrus Blade · Scan Finisher + info card · Sunny Chips · Mushroom Grove and one seed · Devil Biscuit · health bars · win and lose screens · APK runs on a phone |
 | **P1 (should)** | Fizzy Falls and Candy Swamp with their enemies · Peel Crusher and Vitamin Chakram · forest decoration · sounds and music · main menu |
 | **P2 (nice)** | Fibre Whip (pull and interrupt) · particles · boss second phase |
 
@@ -55,7 +55,7 @@ Lemon Hero/
 ├── CLAUDE.md              # rules every AI session reads (section 9)
 ├── .gitignore
 ├── assets/
-│   ├── characters/        # hero.glb, enemy_chomper.glb, enemy_popper.glb, enemy_brute.glb, boss_biscuit.glb
+│   ├── characters/        # hero.glb, enemy_chips.glb, enemy_noodles.glb, enemy_noodle_family.glb, enemy_fizzpop.glb, enemy_twisty.glb, enemy_bhakharvadi.glb, enemy_gathiya.glb, enemy_masalacup.glb, enemy_madfizzy.glb, boss_biscuit.glb
 │   ├── weapons/           # blade.glb, crusher.glb, chakram.glb, whip.glb
 │   ├── environment/       # tree_01.glb, mushroom_01.glb, rock_01.glb ...
 │   ├── ui/
@@ -78,10 +78,10 @@ These let all three work at the same time without waiting for each other.
 ### 5.1 Models (B and C)
 
 - Export as **`.glb`** (File → Export → glTF 2.0). Lowercase names with underscores.
-- 1 Blender unit = 1 metre. Hero **1.2 m**, small enemies **1.0 m** (Brute **1.6 m**), boss **3.5 m**.
+- 1 Blender unit = 1 metre. Hero **1.2 m**, small enemies **1.0 m** (Mad Fizzy **1.6 m**), boss **3.5 m**.
 - Origin **between the feet**, on the ground. Apply transforms (`Ctrl+A` → All Transforms) before export.
 - Face looks toward **-Y** in Blender (you see the face in Front view, numpad `1`). A turns it around inside Godot.
-- Colours: **Principled BSDF base colour only**. Blender's procedural textures do not export.
+- Colours: **Principled BSDF base colour only**. Blender's procedural textures do not export. Exception: each monster may have one 512×512 image for its packet front.
 - Triangle limits: hero 5,000 · boss 8,000 · small enemies 3,000 · each prop 500.
 - Weapons: origin at the handle, blade pointing up.
 
@@ -92,7 +92,7 @@ These let all three work at the same time without waiting for each other.
 `scenes/level/forest.tscn`, root `Node3D`, containing these `Marker3D` nodes:
 
 - `PlayerSpawn`
-- `Spawn_Chomper_1` to `_3`, `Spawn_Popper_1` to `_3`, `Spawn_Brute_1` and `_2`
+- `Spawn_Grove_1` to `_5`, `Spawn_Falls_1` to `_5`, `Spawn_Swamp_1` to `_5` (A chooses which monsters appear in each wave)
 - `Seed_1`, `Seed_2`, `Seed_3`
 - `BossGate`, `BossSpawn`
 
@@ -121,7 +121,7 @@ signal game_lost
     "name": "Devil Biscuit",
     "score": 12,            # 0 to 100
     "grade": "E",           # "A" to "E"
-    "weak_point": "Sugar cream centre",
+    "bad_ingredient": "Added sugar",
     "fact": "Too much added sugar.",
     "alternative": "Fruit and nuts"
 }
@@ -144,7 +144,7 @@ One attack script, different numbers. Build the Blade first; the rest are mostly
 | Vitamin Chakram | 15 | 1.0 s | Flies out and returns |
 | Fibre Whip | 8 | 0.8 s | Long range, pulls small enemies |
 
-Scanned weak point: **2× damage**.
+Scan Finisher: below 25% health an enemy is dizzy; `scan` finishes it (GAME_DESIGN.md section 3).
 
 ### 5.5 Mobile performance (everyone)
 
@@ -167,9 +167,9 @@ Check the frame rate on a real phone at **every checkpoint**, not only at the en
 |---|---|---|---|---|
 | H0–H0:30 | Repo, project, folders, push | Clone, open project | Clone, open project | Everyone can push |
 | H0:30–H2 | Controller, camera, touch joystick with capsule placeholders | Lemon Hero model | Greybox open island with spawn markers | **H2:** capsule walks around C's level on a phone |
-| H2–H4 | Blade attack, health, Chomper AI | Chip Chomper, Citrus Blade | HUD and scan card | **H4:** real hero in game, can kill a Chomper |
-| H4–H6 | Scanner, weak point, boss | Devil Biscuit (weak point as separate object `WeakPoint`) | Forest props and decoration | **H6: full P0 loop playable** |
-| H6–H8 | P1 weapons, balance | Popper, Brute, Crusher, Chakram, icons | Menu, win/lose, sounds | **H8: feature freeze** |
+| H2–H4 | Blade attack, health, grunt AI | Sunny Chips, Citrus Blade | HUD and scan card | **H4:** real hero in game, can beat a Sunny Chips |
+| H4–H6 | Scan Finisher, boss | Devil Biscuit | Forest props and decoration | **H6: full P0 loop playable** |
+| H6–H8 | P1 weapons, balance | Fizz Pop, Mad Fizzy, Noodles, Crusher, Chakram, icons | Menu, win/lose, sounds | **H8: feature freeze** |
 | H8–H9 | Bug fixing, final APK | Test on phone, report bugs | Record demo video, slides | APK on two phones |
 | H9–H10 | Buffer and rehearsal | Rehearsal | Rehearsal | Submit |
 
@@ -260,5 +260,5 @@ Run it in Blender's **Scripting** tab, look at the result, then ask for changes 
 
 - [ ] APK installed on two phones, both charged
 - [ ] 60–90 second gameplay video as backup
-- [ ] Demo route: walk → scan Chomper → hit weak point → boss → victory with healthy alternatives
+- [ ] Demo route: walk → combo a Sunny Chips → Scan Finisher → boss → victory with healthy alternatives
 - [ ] Pitch: "FactsScan helps you understand your food. Lemon Hero makes that fun."
