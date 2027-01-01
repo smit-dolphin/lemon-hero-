@@ -1,8 +1,10 @@
 extends "res://enemy.gd"
-## Vanela Gathiya, the heavy shooter: flashes, then fires one big gathiya.
+## Animation for the Vanela Gathiya model, also used by its reskins (Bhakharvadi, Masala Cup).
+## Only monsters marked "heavy" flash and fire one big gathiya.
 ## Movement and health come from enemy.gd. The animation is here; the model has no skeleton.
 
 const Shot := preload("res://shot.gd")
+const Boomerang := preload("res://boomerang.gd")
 
 const WINDUP := 1.2
 const RELOAD := 3.2
@@ -36,15 +38,21 @@ func _animate_limbs() -> void:
 func _physics_process(delta: float) -> void:
 	var was_loading := windup > 0.0
 	super(delta)
-	if windup > 0.0 and not was_loading:
+	if data.get("heavy", false) and windup > 0.0 and not was_loading:
 		windup = WINDUP  # a slow, readable warning before the big shot
 		cooldown = RELOAD
 	if not cured:
 		model.scale.y = 1.0  # the inflate below replaces enemy.gd's stretch
 	_animate(delta)
 
-func _strike(hero: Node3D, dir: Vector3, _dist: float, _height: float) -> void:
+func _strike(hero: Node3D, dir: Vector3, dist: float, height: float) -> void:
 	recoil = RECOIL
+	if data.get("boomerang", false):
+		_throw_cup(hero, dir, dist)
+		return
+	if not data.get("heavy", false):
+		super(hero, dir, dist, height)
+		return
 	var shot := Shot.new()
 	shot.position = position + Vector3(0, 0.75, 0) + dir * 0.7
 	shot.velocity = dir * 7.5
@@ -66,6 +74,15 @@ func _strike(hero: Node3D, dir: Vector3, _dist: float, _height: float) -> void:
 	Fx.twinkle(shot, Vector3.ZERO, Vector3(0.3, 0.2, 0.2), Fx.GOLD, 10, 0.25)
 	Fx.burst(main, shot.position, Fx.GOLD, 14, 4.0, 0.3, "star", true, 4.0, 0.35)
 	main.shake(0.08)
+
+func _throw_cup(hero: Node3D, dir: Vector3, dist: float) -> void:
+	var cup := Boomerang.new()
+	cup.position = position + Vector3(0, 0.75, 0)
+	cup.direction = dir
+	cup.distance = dist + radius  # the far end of the throw is where the hero stands
+	cup.hero = hero
+	cup.thrower = self
+	main.add_child(cup)
 
 func _animate(delta: float) -> void:
 	stride += delta * 10.0

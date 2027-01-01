@@ -14,19 +14,21 @@ const GameSettings := preload("res://game_settings.gd")
 const CAMERA_OFFSET := Vector3(0, 5.0, 7.2)
 const LOOK_HEIGHT := 0.8
 
-# One monster of each type.
+# Monster types.
 const CHIPS := {"name": "Sunny Chips", "healed": "Roasted Makhana", "score": 28, "grade": "D", "bad": "Too much salt",
 	"model": "enemy_chips", "kind": "melee", "hp": 30, "radius": 0.45, "tall": 1.25}
 const NOODLES := {"name": "Speedy Noodles", "healed": "Veggie Poha", "score": 24, "grade": "D", "bad": "Salt and refined flour",
 	"model": "enemy_speedy_noodles_game", "kind": "speedster", "hp": 30, "radius": 0.45, "tall": 0.62, "script": Speedy}
 const BHAKHARVADI := {"name": "Bhakharvadi", "healed": "Steamed Dhokla", "score": 24, "grade": "D", "bad": "Oil and salt",
-	"model": "enemy_bhakharvadi", "kind": "ranged", "hp": 30, "radius": 0.45, "tall": 1.25}
+	"model": "enemy_bhakharvadi_game", "kind": "ranged", "hp": 30, "radius": 0.45, "tall": 1.3, "script": Gathiya}
+const MASALA_CUP := {"name": "Masala Cup", "healed": "Roasted Peanuts", "score": 25, "grade": "D", "bad": "Salt and additives",
+	"model": "enemy_masala_cup_game", "kind": "ranged", "boomerang": true, "hp": 30, "radius": 0.45, "tall": 1.3, "script": Gathiya}
 const TWISTY := {"name": "Twisty Crunch", "healed": "Carrot Sticks", "score": 22, "grade": "E", "bad": "Spice and additives",
 	"model": "enemy_twisty", "kind": "charger", "hp": 40, "radius": 0.45, "tall": 1.25}
 const FAMILY := {"name": "Noodle Family Pack", "healed": "Veggie Upma", "score": 20, "grade": "E", "bad": "Salt and refined flour",
 	"model": "enemy_noodle_family", "kind": "splitter", "hp": 60, "radius": 0.75, "tall": 1.2}
 const GATHIYA := {"name": "Vanela Gathiya", "healed": "Sprout Salad", "score": 26, "grade": "D", "bad": "Fried in oil, salt",
-	"model": "enemy_vanela_gathiya_game", "kind": "ranged", "hp": 40, "radius": 0.45, "tall": 1.3, "script": Gathiya}
+	"model": "enemy_vanela_gathiya_game", "kind": "ranged", "heavy": true, "hp": 40, "radius": 0.45, "tall": 1.3, "script": Gathiya}
 const MADFIZZY := {"name": "Mad Fizzy", "healed": "Coconut Water", "score": 15, "grade": "E", "bad": "Sugar and caffeine",
 	"model": "enemy_madfizzy", "kind": "brute", "hp": 100, "radius": 0.65, "tall": 1.9}
 const BISCUIT := {"name": "Devil Biscuit", "healed": "Fruit and Nuts", "score": 12, "grade": "E", "bad": "Extreme sugar",
@@ -35,14 +37,17 @@ const BISCUIT := {"name": "Devil Biscuit", "healed": "Fruit and Nuts", "score": 
 # Three hand-placed clearings plus the boss arena. "spots" are offsets from the clearing center.
 const ZONES := [
 	{"name": "Mushroom Grove", "pos": Vector3(-15, 0, 12),
-		"monsters": [CHIPS, NOODLES, GATHIYA],
-		"spots": [Vector3(-3.2, 0, 0.4), Vector3(3.0, 0, -0.5), Vector3(0.2, 0, -3.5)]},
+		"monsters": [CHIPS, NOODLES, GATHIYA, CHIPS, NOODLES, GATHIYA],
+		"spots": [Vector3(-3.2, 0, 0.4), Vector3(3.0, 0, -0.5), Vector3(0.2, 0, -3.5),
+			Vector3(-2.4, 0, -2.4), Vector3(2.4, 0, -2.8), Vector3(0.0, 0, 2.6)]},
 	{"name": "Misty Falls", "pos": Vector3(11.5, 0, -15.5),
-		"monsters": [BHAKHARVADI, TWISTY],
-		"spots": [Vector3(-3.2, 0, 0.3), Vector3(3.0, 0, 0.9)]},
+		"monsters": [BHAKHARVADI, TWISTY, MASALA_CUP, TWISTY],
+		"spots": [Vector3(-3.2, 0, 0.3), Vector3(3.0, 0, 0.9),
+			Vector3(-1.4, 0, -2.6), Vector3(1.6, 0, -2.4)]},
 	{"name": "Mossy Hollow", "pos": Vector3(-15, 0, -14.5),
-		"monsters": [FAMILY, MADFIZZY],
-		"spots": [Vector3(-3.1, 0, 0.5), Vector3(3.0, 0, 0.0)]},
+		"monsters": [FAMILY, MADFIZZY, FAMILY, MADFIZZY],
+		"spots": [Vector3(-3.1, 0, 0.5), Vector3(3.0, 0, 0.0),
+			Vector3(-1.4, 0, -2.8), Vector3(1.6, 0, -2.8)]},
 ]
 const ARENA_CENTER := Vector3(0, 0, -31.5)
 

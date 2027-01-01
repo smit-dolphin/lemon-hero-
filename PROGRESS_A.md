@@ -13,6 +13,27 @@ Only Dev A and their AI agent write here. Rules: [AGENTS.md](AGENTS.md) section 
 
 ## Log (newest first)
 
+### 2027-01-01 19:26 — Masala Cup boomerang
+- Asked: add Masala Cup's boomerang attack
+- Done: Masala Cup throws a spinning cup that curves out to the hero and back; the cup disappears if Masala Cup is cured
+- Files: prototype/boomerang.gd, prototype/gathiya.gd, prototype/main.gd
+- Tested: ran on desktop: a standing hero is hit on each throw, curing removes the cup. One earlier run recorded no throws; two reruns were normal. Dodging and phone not tested
+- Next / blocked: play-test the feel (flight time, curve)
+
+### 2027-01-01 19:23 — Bhakharvadi and Masala Cup reskins
+- Asked: reskin the Vanela Gathiya model as Bhakharvadi and Masala Cup
+- Done: two new models from the Gathiya game model; Masala Cup added to Misty Falls in place of one Bhakharvadi (total still 14); only Vanela Gathiya keeps the heavy shot
+- Files (in prototype/): art_source/make_namkeen_textures.py, art_source/build_namkeen_reskins.py, art_source/namkeen/, assets/models/enemy_bhakharvadi_game*, assets/models/enemy_masala_cup_game*, main.gd, gathiya.gd
+- Tested: ran on desktop, checked screenshots (front, back, cured). Fight feel and phone not tested
+- Next / blocked: Masala Cup boomerang not built (uses the ring shot). New model files are in Dev B's folders, made at A's request. Old enemy_bhakharvadi.glb is no longer used
+
+### 2027-01-01 19:13 — vibrant enemies, double spawns
+- Asked: make enemy colours vibrant and double the enemies in the prototype
+- Done: monsters get 1.5x saturation and a slight glow; zones now spawn 6, 4 and 4 (was 3, 2, 2). Boss unchanged
+- Files: prototype/clay.gd, prototype/main.gd
+- Tested: ran on desktop, 14 enemies spawned, checked screenshots. Fight balance and phone frame rate not tested
+- Next / blocked: Grove has 6 enemies, above the design limit of 5; play-test and check on a phone
+
 ### 2027-01-01 18:56 — Speedy wide spin attack + camera distance + git cleanup
 
 - Asked: use the wide Speedy Noodles character for an animated spinning enemy with effects; add a camera-distance setting; ignore unnecessary files before pushing `prototype/`.
