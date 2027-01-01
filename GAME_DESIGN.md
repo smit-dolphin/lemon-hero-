@@ -165,3 +165,50 @@ Story cutscenes, saving, inventory, dialogue, multiplayer, manual camera, more l
 Write **one animation script** and reuse it for the hero and every enemy, as long as their pieces have the same names. Enemies without hands or feet, like a bottle or packet, just bob, squash and tilt.
 
 **Later, if smoother limbs are wanted:** rig only the hero in Blender and keep enemies code-animated.
+
+### Core concept: heal the infected packets
+
+**Junk food made the forest sick. Scanning shows the truth and turns infected packets into healthy ones, which heals the forest.**
+
+Food packets in the forest are infected and have become monsters. Lemon Hero does not destroy them; the hero cures them. The hand band is FactsScan.
+
+**Loop:** fight an infected packet → it gets dizzy → tap **Scan** → see its score, grade, bad ingredient and healthier alternative → it turns into the **clean, non-infected version** → that part of the forest turns green.
+
+| Before the scan (infected) | After the scan (cured) |
+|---|---|
+| Angry face, horns or tail | Smiling face, no horns or tail |
+| Junk food on the packet | The healthier alternative on the packet |
+| Attacks the player | Cheers, drops a healing fruit and hops away |
+| Purple and grey ground around it | Green ground and flowers |
+
+- **Devil Biscuit** is the biggest source of the infection. Curing it restores the whole forest.
+- **Real app link:** before starting, the player scans or picks a real A or B product and gets a shield named after it. Real products never appear as monsters.
+- **Ending:** "You healed the forest. Now check your own food." with a **Get FactsScan** button.
+
+**Art (B):** reuse the same model for the cured version. Swap the packet picture and face, and hide the horns and tail.
+
+**Build first:** one forest, Citrus Blade, Sunny Chips, one ranged monster and Devil Biscuit. Polish the moment a packet is cured.
+
+### Healthy Scan Badges (charms)
+
+**Status:** idea, liked. Borrowed from Hollow Knight's charms.
+
+**Cure a monster with a Scan Finisher and you collect the badge of its healthier food.** A badge gives a small power. This rewards scanning over just hitting.
+
+- The badge is earned the first time you scan that monster type. A monster that splits or falls to normal hits gives none.
+- The hero wears **2 badges** at a time, so the player has to choose.
+- Change badges from the Pause menu.
+- The badge card shows the food and one line on why it is the better choice.
+
+| Badge | Scan this monster | Power (starting values) |
+|---|---|---|
+| Roasted Makhana | Sunny Chips | Move 10% faster |
+| Veggie Poha | Speedy Noodles | Dodge is ready sooner |
+| Steamed Dhokla | Bhakharvadi | Jump higher |
+| Carrot Sticks | Twisty Crunch | Scan reaches 2 m further |
+| Veggie Upma | Noodle Family Pack | 1 extra heart |
+| Coconut Water | Mad Fizzy | Healing fruit gives 2 hearts |
+
+**Build small first:** two badges (Makhana and Poha), put on automatically, with no menu. Add choosing later.
+
+**Keep in mind:** there is no saving, so badges last for one play. Choosing badges is a small inventory, which section 7 leaves out, so the team has to agree before building the menu.
