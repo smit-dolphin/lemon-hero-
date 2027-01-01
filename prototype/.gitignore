@@ -1,0 +1,36 @@
+# Godot editor and import cache (regenerated on open/import).
+.godot/
+
+# Exported builds.
+*.apk
+*.apk.idsig
+*.aab
+*.pck
+
+# Blender working files, backups and preview renders.
+# Rebuild with the Python scripts in art_source/.
+art_source/*.blend
+art_source/*.blend1
+art_source/backup/
+art_source/*_preview.png
+art_source/ingame_preview.png
+
+# Unused / historical model variants and old toy-island props.
+# The game loads only the models listed below; these can be rebuilt from art_source/.
+assets/models/lemon_hero_character*
+assets/models/lemon_hero_new*
+assets/models/hero.glb*
+assets/models/blade_detailed*
+assets/models/enemy_vanela_gathiya.glb*
+assets/models/enemy_vanela_gathiya_vanela_*
+assets/models/enemy_speedy_noodles.glb*
+assets/models/enemy_speedy_noodles_speedy_*
+assets/models/enemy_noodles.glb*
+assets/models/enemy_noodles_*
+assets/models/tree_*.glb*
+assets/models/cloud.glb*
+assets/models/mushroom.glb*
+assets/models/flower_*.glb*
+assets/models/bush_purple.glb*
+assets/models/star_*.glb*
+assets/models/rock.glb*
